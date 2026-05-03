@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Ruta de registro de usuario
 router.post('/registro', async (req, res) => {
-  const { nombre, email, contraseña } = req.body;
+  const { nombre, email, contrasena } = req.body;
 
   try {
     // Verificar si el usuario ya existe
@@ -16,7 +16,7 @@ router.post('/registro', async (req, res) => {
     }
 
     // Crear el nuevo usuario
-    const nuevoUsuario = new Usuario({ nombre, email, contraseña });
+    const nuevoUsuario = new Usuario({ nombre, email, contrasena });
 
     // Guardar el usuario en la base de datos
     await nuevoUsuario.save();
@@ -32,7 +32,7 @@ router.post('/registro', async (req, res) => {
 
 // Ruta de login de usuario
 router.post('/login', async (req, res) => {
-  const { email, contraseña } = req.body;
+  const { email, contrasena } = req.body;
 
   try {
     // Buscar al usuario por el email
@@ -42,7 +42,7 @@ router.post('/login', async (req, res) => {
     }
 
     // Comparar las contraseñas
-    const contraseñaValida = await usuario.compararContraseña(contraseña);
+    const contraseñaValida = await usuario.compararContraseña(contrasena);
     if (!contraseñaValida) {
       return res.status(400).json({ message: 'Contraseña incorrecta' });
     }
